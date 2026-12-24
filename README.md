@@ -57,9 +57,10 @@ the exact transitive closure of `TruthMines.Results.SimkinQueenonClosure.Solutio
      $\le \frac{4}{5}(b - a)$ (`kappaDensity_plus_strip_le`, `kappaDensity_minus_strip_le`).
 2. **Smoothing arbitrary (possibly singular) $\mu \in \Gamma'$ (`SmoothDensity.lean`):**
    - For $0 < \varepsilon \le 1/100$ and $\lambda = 1 - \varepsilon$, inset $\mu$ by $\lambda$,
-     convolve against the uniform box kernel on $[-\varepsilon/2, \varepsilon/2]^2$, and restore
-     exact uniform coordinate marginals via the nonnegative product boundary profile
-     $1 - \psi_\varepsilon(x)\psi_\varepsilon(y)$:
+     convolve the inset probability measure against the uniform box kernel on
+     $[-\varepsilon/2, \varepsilon/2]^2$, scale that normalized convolution by $(1 - \varepsilon)^2$,
+     and add the nonnegative product boundary correction $1 - \psi_\varepsilon(x)\psi_\varepsilon(y)$
+     to restore total mass $1$ and exact uniform coordinate marginals:
      $$g_\varepsilon(x, y) = \bigl(1 - \psi_\varepsilon(x)\psi_\varepsilon(y)\bigr) + \frac{(1 - \varepsilon)^2}{\varepsilon^2}\,\mu\bigl(\mathrm{boxSet}(\varepsilon, x, y)\bigr)$$
      (`gVal`, `gDensity`).
    - Using `IsPermuton μ`, `abs_gVal_sub_le` establishes Lipschitz regularity with constant
@@ -99,7 +100,8 @@ lake build Challenge Solution
 ```
 
 `SimkinQueenonClosure.queenons_eq_subUniformPermutons` depends only on Lean's three standard axioms
-(`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry` outside `Challenge.lean`, zero
+(`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry` in the verified `Solution`
+development (`Challenge.lean` contains only the deliberate Comparator theorem placeholder), zero
 `native_decide`, and zero `_private` constants in `Challenge.lean`.
 
 ## Provenance and License

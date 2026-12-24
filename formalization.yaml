@@ -15,24 +15,27 @@ project:
     two-dimensional Lebesgue measure (using Observation 3.8 and Lemma 3.5 / Remark 3.10), while
     the general case—covering singular measures in `Γ'`—was left open.
     To prove `Γ' ⊆ Γ` for an arbitrary `μ ∈ SubUniformPermutons`, we inset `μ` by `1 - ε`,
-    convolve against a uniform `ε × ε` box kernel, restore exact uniform coordinate marginals via
-    the nonnegative product boundary term `1 - ψ_ε(x) ψ_ε(y)` (yielding a `(3 / ε²)`-Lipschitz
-    permuton density `g_ε` whose diagonal strip integrals are bounded by `(1 + ε)(b - a)`), mix
-    `(1 - 6ε) g_ε + 6ε κ` with Simkin's `3 × 3` slack step queenon `κ`, and average over a
-    `(3m) × (3m)` grid (`m = ⌈20 / ε³⌉ + 1`) to construct explicit `(3m)`-step queenons converging
-    weakly to `μ`.
+    convolve the inset probability measure against a uniform `ε × ε` box kernel, scale the
+    resulting normalized convolution by `(1 - ε)²`, and add the nonnegative product boundary
+    correction `1 - ψ_ε(x) ψ_ε(y)` to restore total mass `1` and exact uniform coordinate
+    marginals (yielding a `(3 / ε²)`-Lipschitz permuton density `g_ε` whose diagonal strip
+    integrals are bounded by `(1 + ε)(b - a)`). We then mix `(1 - 6ε) g_ε + 6ε κ` with Simkin's
+    `3 × 3` slack step queenon `κ`, and average over a `(3m) × (3m)` grid (`m = ⌈20 / ε³⌉ + 1`)
+    to construct explicit `(3m)`-step queenons converging weakly to `μ`.
     `Challenge.lean` defines `boardLebesgue`, `gridCell`, `IsPermuton`, `IsNStepPermuton`,
     `IsStepPermuton`, `HasSubUniformDiagonals`, `StepQueenons`, `Queenons`, and
-    `SubUniformPermutons` directly on Mathlib interfaces—all 9 definitions and the headline
-    theorem `queenons_eq_subUniformPermutons` are explicitly audited in `comparator.json`.
+    `SubUniformPermutons` and states `queenons_eq_subUniformPermutons` directly on Mathlib
+    interfaces (with a deliberate `sorry` placeholder on the theorem statement in `Challenge.lean`
+    as required by the Comparator format)—all 9 definitions and the headline theorem
+    `queenons_eq_subUniformPermutons` are explicitly audited in `comparator.json`.
     Scope boundary: Simkin's external characterization identifying `Γ` with the weak limits of
     empirical measures of `n`-queens configurations (Observation 2.5 and Theorem 2.11 of Simkin
     2023) and the illustrative singular example of Pólya's modular `n`-queens limit are expository
     context not formalized in Lean.
     `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 5
-    internal modules under `SimkinQueenonClosureImpl/` with zero `sorry` outside Challenge.lean,
-    zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three
-    standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+    internal modules under `SimkinQueenonClosureImpl/` with zero `sorry` in the verified
+    `Solution` development, zero `native_decide`, zero `_private` constants in `Challenge.lean`,
+    and strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
   authors:
     - Toru Tanaka
   responsible_maintainers:
@@ -92,14 +95,18 @@ related_formalizations:
       `SimkinQueenonClosureImpl` library under MIT licensing.
 status:
   scope: >-
-    Complete sorry-free Lean 4.35.0 formalization of `boardLebesgue`, `gridCell`, `IsPermuton`,
+    `Challenge.lean` declares the 9 audited definitions (`boardLebesgue`, `gridCell`, `IsPermuton`,
     `IsNStepPermuton`, `IsStepPermuton`, `HasSubUniformDiagonals`, `StepQueenons`, `Queenons`,
-    `SubUniformPermutons`, and `queenons_eq_subUniformPermutons` in `Challenge.lean`, with zero
-    `sorry` outside Challenge.lean, zero `native_decide`, zero `_private` constants in
-    Challenge.lean, and strictly the three standard Lean axioms (`propext`, `Classical.choice`,
-    `Quot.sound`). Out of scope: Simkin's external characterization identifying `Γ` with the weak
-    limits of empirical measures of `n`-queens configurations (Observation 2.5 and Theorem 2.11)
-    and formalization of explicit singular examples such as Pólya's modular `n`-queens limit.
+    `SubUniformPermutons`) and states `queenons_eq_subUniformPermutons` with a deliberate `sorry`
+    placeholder on the theorem statement as required by the Comparator challenge/solution format.
+    The verified `Solution.lean` development (together with the 5 internal modules under
+    `SimkinQueenonClosureImpl/`) proves `queenons_eq_subUniformPermutons` with zero `sorry`
+    (`sorry_count: 0` refers to the verified `Solution` development), zero `native_decide`, zero
+    `_private` constants in `Challenge.lean`, and strictly the three standard Lean axioms
+    (`propext`, `Classical.choice`, `Quot.sound`). Out of scope: Simkin's external
+    characterization identifying `Γ` with the weak limits of empirical measures of `n`-queens
+    configurations (Observation 2.5 and Theorem 2.11) and formalization of explicit singular
+    examples such as Pólya's modular `n`-queens limit.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
