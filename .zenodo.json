@@ -1,0 +1,23 @@
+{
+  "title": "Resolution of Simkin's Question on the Space of Queenons (Γ = Γ')",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib resolving Michael Simkin's Remark 2.7 (Advances in Mathematics 427 (2023), 109127, arXiv:2107.13460) in the affirmative: on the continuum chessboard [-1/2, 1/2]^2 equipped with the weak topology on Borel probability measures, the space Γ of queenons (weak closure of step queenons) equals the space Γ' of all permutons with sub-uniform diagonal marginals, without any absolute-continuity assumption.",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "n-queens",
+    "queenons",
+    "permutons",
+    "weak convergence",
+    "Borel probability measures",
+    "Simkin",
+    "formal verification"
+  ]
+}

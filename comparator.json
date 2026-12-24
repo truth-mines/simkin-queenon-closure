@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [
+    "SimkinQueenonClosure.boardLebesgue",
+    "SimkinQueenonClosure.gridCell",
+    "SimkinQueenonClosure.IsPermuton",
+    "SimkinQueenonClosure.IsNStepPermuton",
+    "SimkinQueenonClosure.IsStepPermuton",
+    "SimkinQueenonClosure.HasSubUniformDiagonals",
+    "SimkinQueenonClosure.StepQueenons",
+    "SimkinQueenonClosure.Queenons",
+    "SimkinQueenonClosure.SubUniformPermutons"
+  ],
+  "theorem_names": [
+    "SimkinQueenonClosure.queenons_eq_subUniformPermutons"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
